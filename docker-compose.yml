@@ -1,0 +1,17 @@
+services:
+  studio:
+    build: .
+    container_name: awesome-local-ai-studio
+    ports:
+      - "9367:9367"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 9367
+      OLLAMA_URL: http://host.docker.internal:11434
+      PIPER_URL: http://host.docker.internal:5000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./workspace:/app/workspace
+    restart: unless-stopped

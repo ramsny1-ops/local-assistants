@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="graphite" data-code-theme="midnight">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Awesome Local AI Studio - offline-first local coding assistant powered by Ollama.">
+  <title>Awesome Local AI Studio</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-mark">AI</div>
+          <div class="brand-copy"><strong>Awesome Studio</strong><span>Offline Developer Console</span></div>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarCloseBtn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <button class="primary full sidebar-new-chat" id="newChatBtn" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="nav-label">New conversation</span></button>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">Home</span></button>
+        <button class="nav-item" data-view="chat" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="nav-label">Chat</span></button>
+        <button class="nav-item" id="conversationsBtn" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M5.5 9A8 8 0 1 1 4 14M12 8v5l3 2"/></svg></span><span class="nav-label">Conversations</span></button>
+        <button class="nav-item" id="voiceSettingsBtn" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 7 9H4v6h3l4 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span class="nav-label">Voice</span></button>
+        <button class="nav-item" data-view="workspace" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg></span><span class="nav-label">Workspace</span></button>
+        <button class="nav-item" data-view="system-designs" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M10 7h4v10h0M14 17h-4"/></svg></span><span class="nav-label">System Design</span></button>
+        <button class="nav-item" data-view="algorithms" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 7l4 9M17 7l-4 9M7 6h10"/></svg></span><span class="nav-label">Algorithms</span></button>
+        <button class="nav-item" data-view="refactors" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h10M12 4l3 3-3 3M19 17H9M12 14l-3 3 3 3"/></svg></span><span class="nav-label">Refactor Lab</span></button>
+        <button class="nav-item" data-view="system" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="nav-label">System</span></button>
+        <button class="nav-item" data-view="logs" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="nav-label">Logs</span></button>
+        <button class="nav-item" data-view="settings" type="button"><span class="nav-icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span><span class="nav-label">Settings</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-pill" title="Ollama connection"><span class="status-dot" id="ollamaDot"></span><span class="nav-label" id="ollamaLabel">Checking Ollama</span></div>
+        <div class="muted small nav-label">API v2</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn sidebar-open" id="sidebarOpenBtn" type="button" aria-label="Open sidebar" title="Open sidebar"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div>
+            <h1 id="pageTitle">Home</h1>
+            <p id="pageSubtitle">Local-first AI workspace</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <select id="modelSelect" class="select compact" aria-label="Model"><option value="">Detecting models...</option></select>
+          <button class="icon-btn" id="commandPaletteBtn" type="button" title="Command palette"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16"/></svg></button>
+          <button class="profile-chip" id="profileBtn" type="button"><img id="profileImage" src="/assets/developer.svg" alt="Developer"><span id="profileName">Developer</span></button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" data-view="home">
+          <div class="welcome-only">
+            <div class="welcome-time" id="welcomeTime">--:--</div>
+            <h2 id="welcomeMessage">Welcome to Awesome Local AI Studio</h2>
+            <p>What would you like to build, debug, refactor, or understand?</p>
+            <form class="welcome-composer" id="welcomeForm">
+              <textarea id="welcomePrompt" rows="3" placeholder="Message your local model..."></textarea>
+              <div class="welcome-composer-footer">
+                <span class="welcome-model" id="welcomeModelLabel">Local model</span>
+                <button class="primary send" type="submit"><span>Send</span><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" data-view="chat">
+          <div class="chat-layout">
+            <article class="panel chat-panel">
+              <div class="chat-toolbar">
+                <div><strong id="chatTitle">New conversation</strong><span id="chatMeta">Ready</span></div>
+                <div class="toolbar-actions"><button class="ghost icon-label-btn" id="chatVoiceBtn" type="button" title="Voice settings"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 7 9H4v6h3l4 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span>Voice</span></button><button class="ghost" id="exportChatBtn" type="button">Export</button><button class="ghost" id="clearChatBtn" type="button">Clear view</button></div>
+              </div>
+              <div class="messages" id="messages"></div>
+              <div class="stream-meter" id="streamMeter"><span>Tokens <strong id="liveTokens">0</strong></span><span>Response <strong id="responseTime">0 ms</strong></span><span>Context <strong id="contextUse">0%</strong></span></div>
+              <form id="chatForm" class="composer">
+                <textarea id="promptInput" rows="3" placeholder="Ask your local model about code, architecture, debugging, APIs..."></textarea>
+                <div class="composer-bottom">
+                  <div class="composer-tools"><button class="secondary" id="attachContextBtn" type="button">Attach workspace file</button><button class="secondary" id="stopBtn" type="button" disabled>Stop</button></div>
+                  <button class="primary send" type="submit"><span>Send</span><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button>
+                </div>
+              </form>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view="workspace">
+          <div class="workspace-layout">
+            <aside class="panel explorer">
+              <div class="panel-head"><div><h3>Explorer</h3><p>Sandboxed workspace</p></div></div>
+              <div class="row gap"><button class="secondary grow" id="newFileBtn" type="button">New file</button><button class="secondary grow" id="newFolderBtn" type="button">New folder</button></div>
+              <div class="search-row"><input id="workspaceSearch" placeholder="Search code"><button class="ghost" id="workspaceSearchBtn" type="button">Search</button></div>
+              <div id="fileTree" class="file-tree"></div>
+            </aside>
+            <article class="panel editor-panel">
+              <div class="editor-head"><div><strong id="editorPath">No file selected</strong><span id="editorMeta">Select a file from the explorer</span></div><div class="toolbar-actions"><button class="ghost" id="decreaseEditorFont" type="button">−</button><span id="editorFontLabel">14px</span><button class="ghost" id="increaseEditorFont" type="button">+</button><button class="primary" id="saveFileBtn" type="button" disabled>Save</button></div></div>
+              <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="Open or create a file..."></textarea>
+              <div class="editor-preview"><div class="preview-head">Syntax preview</div><pre id="codePreview"><code></code></pre></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view resource-view" data-view="system-designs" data-resource="system-designs"></section>
+        <section class="view resource-view" data-view="algorithms" data-resource="algorithms"></section>
+        <section class="view resource-view" data-view="refactors" data-resource="refactors"></section>
+
+        <section class="view" data-view="system">
+          <article class="panel table-panel">
+            <div class="panel-head"><div><h3>System telemetry</h3><p>Live local runtime and hardware information</p></div><button class="ghost" id="refreshSystemBtn" type="button">Refresh</button></div>
+            <div class="modern-table-wrap"><table class="modern-table"><thead><tr><th>Metric</th><th>Value</th><th>Details</th></tr></thead><tbody id="systemTableBody"><tr><td colspan="3" class="muted">Loading telemetry...</td></tr></tbody></table></div>
+          </article>
+
+          <div class="grid-2 system-grid">
+            <article class="panel table-panel">
+              <div class="panel-head"><div><h3>Database</h3><p>SQLite status and maintenance</p></div></div>
+              <div class="modern-table-wrap"><table class="modern-table"><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody id="databaseTableBody"><tr><td colspan="2" class="muted">Loading database...</td></tr></tbody></table></div>
+              <div class="row gap top-space"><button class="secondary" id="dbOptimizeBtn" type="button">Optimize</button><button class="secondary" id="dbBackupBtn" type="button">Backup</button><button class="danger" id="dbVacuumBtn" type="button">Vacuum</button></div>
+            </article>
+            <article class="panel"><div class="panel-head"><div><h3>Safe commands</h3><p>Predefined local diagnostics only</p></div><button class="secondary icon-label-btn" id="toolPermissionsBtn" type="button"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4-4 4 4-4 4M13 7 4 16l4 4 9-9M3 21l4-1-3-3z"/></svg><span>Tool permissions</span></button></div><div id="commandList" class="command-list"></div><pre id="commandOutput" class="terminal output">Select a command to run.</pre></article>
+          </div>
+
+        </section>
+
+        <section class="view" data-view="logs">
+          <article class="panel"><div class="panel-head"><div><h3>Application logs</h3><p>Requests, errors, system events and tool activity</p></div><div class="toolbar-actions"><button class="ghost" id="refreshLogsBtn" type="button">Refresh</button><button class="danger" id="clearLogsBtn" type="button">Clear</button></div></div><div class="search-row"><input id="logSearch" placeholder="Filter logs"><select id="logLevel" class="select"><option value="">All levels</option><option>INFO</option><option>WARN</option><option>ERROR</option><option>TOOL</option></select></div><div id="logsTable" class="logs-table"></div></article>
+        </section>
+
+        <section class="view" data-view="settings">
+          <div class="settings-grid">
+            <article class="panel">
+              <div class="panel-head"><div><h3>Profile</h3><p>Your local studio identity</p></div></div>
+              <div class="profile-editor"><img id="settingsProfileImage" src="/assets/developer.svg" alt="Developer profile"><div class="stack"><button class="secondary" id="changeImageBtn" type="button">Change image</button><input type="file" id="imageInput" accept="image/*" hidden></div></div>
+              <label>Name<input id="profileNameInput"></label>
+              <label>Role<input id="profileRoleInput"></label>
+              <label>GitHub URL<input id="profileGithubInput" placeholder="https://github.com/..."></label>
+              <button class="primary" id="saveProfileBtn" type="button">Save profile</button>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><div><h3>Model configuration</h3><p>Heavy is the default local profile</p></div></div>
+              <label>Profile<select id="profileSelect" class="select"><option value="heavy">Heavy</option><option value="balanced">Balanced</option><option value="fast">Fast</option></select></label>
+              <div class="setting-row"><div><strong>Temperature</strong><span>Creativity and variance</span></div><div class="stepper"><button data-step="temperature" data-delta="-0.1" type="button">−</button><output id="temperatureValue">0.2</output><button data-step="temperature" data-delta="0.1" type="button">+</button></div></div>
+              <input class="range" id="temperatureRange" type="range" min="0" max="2" step="0.1" value="0.2">
+              <div class="setting-row"><div><strong>Context size</strong><span>Maximum working context</span></div><div class="stepper"><button data-step="num_ctx" data-delta="-1024" type="button">−</button><output id="contextValue">32768</output><button data-step="num_ctx" data-delta="1024" type="button">+</button></div></div>
+              <input class="range" id="contextRange" type="range" min="2048" max="131072" step="1024" value="32768">
+              <div class="setting-row"><div><strong>Maximum output</strong><span>Generation token budget</span></div><div class="stepper"><button data-step="num_predict" data-delta="-512" type="button">−</button><output id="predictValue">8192</output><button data-step="num_predict" data-delta="512" type="button">+</button></div></div>
+              <input class="range" id="predictRange" type="range" min="512" max="32768" step="512" value="8192">
+              <button class="primary" id="saveModelSettingsBtn" type="button">Save model settings</button>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><div><h3>Appearance</h3><p>Offline themes, code style and motion</p></div></div>
+              <label>Application theme<select id="themeSelect" class="select"><option value="graphite">Graphite</option><option value="ocean">Ocean</option><option value="crimson">Crimson</option><option value="midnight">Midnight</option></select></label>
+              <label>Code theme<select id="codeThemeSelect" class="select"><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="ember">Ember</option><option value="paper">Paper</option></select></label>
+              <label>Code font<select id="codeFontSelect" class="select"><option value="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">System Mono</option><option value="'Courier New', monospace">Courier New</option><option value="monospace">Browser Mono</option></select></label>
+              <div class="setting-row"><div><strong>Code font size</strong><span>Editor and code blocks</span></div><div class="stepper"><button data-ui-step="font" data-delta="-1" type="button">−</button><output id="fontSizeValue">14px</output><button data-ui-step="font" data-delta="1" type="button">+</button></div></div>
+              <div class="setting-row"><div><strong>Animation speed</strong><span>Interface motion multiplier</span></div><div class="stepper"><button data-ui-step="animation" data-delta="-0.1" type="button">−</button><output id="animationValue">1.0x</output><button data-ui-step="animation" data-delta="0.1" type="button">+</button></div></div>
+              <button class="primary" id="saveAppearanceBtn" type="button">Save appearance</button>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><div><h3>Networking</h3><p>Changes apply after server restart</p></div></div>
+              <label>Bind host<input id="hostInput" placeholder="127.0.0.1"></label>
+              <label>Port<div class="stepper wide"><button id="portMinus" type="button">−</button><output id="portValue">9367</output><button id="portPlus" type="button">+</button></div></label>
+              <label>Network mode<select id="networkModeSelect" class="select"><option value="local-only">Local only</option><option value="lan">LAN</option></select></label>
+              <label>Ollama URL<input id="ollamaUrlInput" placeholder="http://127.0.0.1:11434"></label>
+              <button class="primary" id="saveNetworkBtn" type="button">Save network settings</button>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><div><h3>Data control</h3><p>Local maintenance with workspace preservation</p></div></div>
+              <div class="data-control-copy">Reset removes studio settings, conversations, design records, algorithm records, refactor records, and tool policies. Workspace source files are preserved.</div>
+              <button class="danger" id="resetStudioBtn" type="button">Reset studio data</button>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal"><form method="dialog"><div class="modal-head"><div><strong id="modalTitle">Action</strong><span id="modalSubtitle"></span></div><button class="icon-btn modal-close-btn" value="cancel" aria-label="Close modal" title="Close"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="modalBody" class="modal-body"></div><div id="modalActions" class="modal-actions"></div></form></dialog>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

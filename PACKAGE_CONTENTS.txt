@@ -1,0 +1,99 @@
+Awesome Local AI Studio v2.3 - Package Contents
+
+Archive root:
+awesome-local-ai-studio-v2.3/
+
+Runtime design:
+- API base: /api/v2
+- No login screen or authentication gate
+- Home is a clean welcome screen only
+- Sidebar collapses and reopens
+- Chat uses full-width layout; conversation history opens from the sidebar menu in a modal
+- Tool permissions open in a modal instead of consuming System page height
+- Textarea mouse resize handles are disabled across the UI
+- Navigation and primary controls use offline inline SVG icons
+- Assistant messages are labeled simply Assistant
+- Ollama chat retries HTTP 400 once with a minimal compatibility payload
+- Local Piper neural TTS is optional and runs on localhost
+- Voice settings support voice, speed, pitch, volume, auto-speak, play, pause and stop
+- TTS settings persist in SQLite through the shared settings API
+- SQLite persists conversations, settings, system designs, algorithms and refactor records
+- System telemetry and database status render as modern tables
+- Projects, Todos, Notes and API Design modules are intentionally removed
+- Frontend is offline-first: local HTML, CSS and JavaScript only
+
+Important TTS files:
+- src/services/tts.service.ts       Piper transport
+- docs/TTS.md                       complete TTS architecture and setup
+- scripts/install-piper.sh          one-time Piper/voice installer
+- scripts/start-piper.sh            local Piper HTTP server
+- scripts/check-tts.sh              TTS health check
+- examples/tts-client.js            API synthesis example
+
+Complete file inventory:
+- .env.example
+- .gitignore
+- Dockerfile
+- README.md
+- data/.gitkeep
+- docker-compose.yml
+- docs/API.md
+- docs/ARCHITECTURE.md
+- docs/DATABASE.md
+- docs/OFFLINE-FIRST.md
+- docs/SECURITY.md
+- docs/SYSTEM-DESIGN.md
+- docs/TROUBLESHOOTING.md
+- docs/TTS.md
+- examples/api-v2-client.js
+- examples/stream-chat.js
+- examples/system-design-example.md
+- examples/tts-client.js
+- package.json
+- public/app.css
+- public/app.js
+- public/assets/developer.svg
+- public/index.html
+- scripts/check-ollama.ps1
+- scripts/check-ollama.sh
+- scripts/check-tts.sh
+- scripts/docker.sh
+- scripts/doctor.ps1
+- scripts/doctor.sh
+- scripts/install-piper.sh
+- scripts/reset-data.sh
+- scripts/start-piper.sh
+- scripts/verify-package.sh
+- src/app.ts
+- src/config/env.ts
+- src/constants/app.ts
+- src/constants/http.ts
+- src/db/database.ts
+- src/db/migrations.ts
+- src/interfaces/api.ts
+- src/interfaces/models.ts
+- src/interfaces/resources.ts
+- src/interfaces/validation.ts
+- src/middlewares/error-handler.ts
+- src/middlewares/not-found.ts
+- src/middlewares/request-id.ts
+- src/middlewares/request-logger.ts
+- src/middlewares/validate.ts
+- src/routes/v2/index.ts
+- src/server.ts
+- src/services/command.service.ts
+- src/services/conversation.service.ts
+- src/services/database.service.ts
+- src/services/logger.service.ts
+- src/services/ollama.service.ts
+- src/services/resource.service.ts
+- src/services/settings.service.ts
+- src/services/system.service.ts
+- src/services/tts.service.ts
+- src/services/workspace.service.ts
+- src/utils/api-response.ts
+- src/utils/async-handler.ts
+- src/utils/files.ts
+- tsconfig.json
+- workspace/.gitkeep
+- PACKAGE_CONTENTS.txt

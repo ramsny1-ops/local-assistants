@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "awesome-local-ai-studio",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first local AI developer studio powered by Bun, Express, SQLite and Ollama.",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "doctor": "bash scripts/doctor.sh",
+    "verify": "bash scripts/verify-package.sh",
+    "check:ollama": "bash scripts/check-ollama.sh",
+    "docker": "bash scripts/docker.sh",
+    "clean:data": "bash scripts/reset-data.sh",
+    "tts:install": "bash scripts/install-piper.sh",
+    "tts:start": "bash scripts/start-piper.sh",
+    "tts:check": "bash scripts/check-tts.sh"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "zod": "^4.1.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.21",
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "bun": ">=1.2.0"
+  }
+}
