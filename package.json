@@ -2,13 +2,45 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "awesome-local-ai-studio",
   "version": "2.3.0",
+  "description": "A privacy-first, offline-first local AI development studio powered by Bun, Express, SQLite, Ollama, and local text-to-speech.",
   "private": true,
   "type": "module",
-  "description": "Offline-first local AI developer studio powered by Bun, Express, SQLite and Ollama.",
+  "license": "MIT",
+  "author": {
+    "name": "ramsny1-ops",
+    "url": "https://github.com/ramsny1-ops"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramsny1-ops/local-assistants.git"
+  },
+  "homepage": "https://github.com/ramsny1-ops/local-assistants#readme",
+  "bugs": {
+    "url": "https://github.com/ramsny1-ops/local-assistants/issues"
+  },
+  "keywords": [
+    "local-ai",
+    "ai-studio",
+    "ollama",
+    "bun",
+    "typescript",
+    "express",
+    "sqlite",
+    "offline-first",
+    "privacy-first",
+    "local-llm",
+    "text-to-speech",
+    "tts",
+    "piper",
+    "developer-tools",
+    "self-hosted",
+    "open-source"
+  ],
   "scripts": {
     "dev": "bun --watch src/server.ts",
     "start": "bun src/server.ts",
     "typecheck": "tsc --noEmit",
+    "check": "bun run typecheck && bun run verify",
     "doctor": "bash scripts/doctor.sh",
     "verify": "bash scripts/verify-package.sh",
     "check:ollama": "bash scripts/check-ollama.sh",
