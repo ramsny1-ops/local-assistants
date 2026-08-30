@@ -1,0 +1,24 @@
+License
+
+Awesome Local AI Studio v2.3.0 is released under the MIT License.
+
+You are free to:
+
+- Use the project for personal or commercial purposes
+- Modify and customize the source code
+- Build your own features on top of the project
+- Fork the repository
+- Redistribute modified or original versions
+- Integrate parts of the project into other software
+
+If you redistribute the software or substantial portions of it, the original copyright notice and MIT License must remain included.
+
+The software is provided without warranty. See the "LICENSE" file for the complete license terms.
+
+Customization
+
+Awesome Local AI Studio is designed to be extended and customized.
+
+Developers are encouraged to modify the interface, integrate different local AI models, add new providers, create custom tools, change workflows, build plugins, and adapt the project for their own use cases.
+
+Fork it, improve it, experiment with it, and make it your own.
